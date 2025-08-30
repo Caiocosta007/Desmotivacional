@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Demotivacional</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px; /* ajuda em telas pequenas */
+    }
+
+    /* fundo borrado */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("Floresta.jpg") center/cover no-repeat;
+      filter: blur(10px) brightness(0.6);
+      z-index: -1;
+    }
+
+    .desmotivar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;  /* ocupa toda a largura disponível */
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .desmotivar p {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3f3b3c, #201e1e);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ajustes para celulares */
+    @media (max-width: 600px) {
+      .desmotivar {
+        padding: 20px;
+      }
+
+      .desmotivar p {
+        font-size: 1.2rem;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    <div class="content">
+        <div class="desmotivar">
+            <p id="desmotivacao">Você será desmotivado</p>
+        </div>
+        <button onclick="desmotivar()">💀 Nova desmotivação</button>
+    </div>
+
+    <script>
+        function desmotivar() {
+            let frasesDesmotivacionais = [
+                "Você não consegue, nem tente!",
+                "Sonha alto, a queda é maior ainda.",
+                "Só regresso!",
+                "Desista agora e evite frustrações depois.",
+                "O fracasso é a sua especialidade.",
+                "Cada passo é um tropeço em potencial.",
+                "Se esforçar só aumenta a decepção.",
+                "Nem o Google tem resposta pros seus problemas.",
+                "Se a vida te derruba, fica no chão, é mais seguro.",
+                "Coragem é só mais um jeito de se envergonhar rápido.",
+                "A persistência garante fracassos repetidos.",
+                "Seu limite já foi atingido antes mesmo de tentar.",
+                "Tudo pode dar errado, e geralmente dá.",
+                "Nunca é tarde demais para desistir cedo.",
+                "Errar é humano… repetir é seu talento.",
+                "Quanto mais tenta, mais constrangedor fica.",
+                "A esperança é o primeiro passo para a decepção.",
+                "Seus sonhos são perfeitos… para continuar dormindo.",
+                "Não importa o quanto tente, vai continuar no mesmo lugar.",
+                "Se a vida é uma escada, você tá no degrau quebrado.",
+                "Nada é tão ruim que não possa piorar.",
+                "Seu futuro agradece por você não fazer nada.",
+                "Você nasceu para dar errado com estilo.",
+                "O impossível é apenas algo que você nunca fará.",
+                "Não é preguiça, é talento para não conseguir.",
+                "A vida não te deve nada… e ainda te cobra juros.",
+                "Sua zona de conforto é o seu habitat natural.",
+                "Se acreditar fosse suficiente, você já teria falhado nisso também.",
+                "Lute pelo que não vale a pena!",
+                "Seus melhores dias já passaram e você nem percebeu.",
+                "Se a vida te dá limões, provavelmente vai acertar no olho.",
+                "Tentar de novo só garante outro fracasso.",
+                "Seus planos já nasceram falidos.",
+                "O esforço é inversamente proporcional ao resultado.",
+                "Até o relógio quebrado acerta mais que você.",
+                "Seja paciente, o fracasso vem na hora certa.",
+                "O amanhã é só mais um hoje ruim esperando pra acontecer.",
+                "Quanto mais você sonha, mais pesado é acordar.",
+                "Não desanime, você nunca animou mesmo.",
+                "Sua motivação dura menos que bateria de celular velho.",
+                "Enquanto você tenta, alguém já desistiu e tá mais feliz.",
+                "A vida é uma corrida… pena que você tá parado.",
+                "Seus erros são a única coisa consistente em você.",
+                "Nunca é cedo demais pra se arrepender.",
+                "Esperança é só a desculpa pra se frustrar devagar.",
+                "Não existe luz no fim do túnel, é só um trem vindo.",
+                "Você não perdeu ainda, mas já não tem chances.",
+                "Até seu reflexo desistiu de te acompanhar.",
+                "Os obstáculos não são o problema, é você mesmo.",
+                "A vida não complica, você que não simplifica.",
+                "Seus sonhos são como Wi-Fi: sempre fora de alcance.",
+                "Nada dá tão errado que você não consiga piorar.",
+                "Suas vitórias cabem num post-it em branco.",
+                "O universo conspira… contra você.",
+                "Persistir é prolongar o inevitável.",
+                "Nem o destino quer te ver tentando.",
+                "Seus limites são menores do que suas desculpas.",
+                "A montanha da vida é grande demais pro seu fôlego.",
+                "Você não tem azar, só não tem talento.",
+                "O único resultado certo do seu esforço é o cansaço."
+            ];
+
+            let i = Math.floor(Math.random() * frasesDesmotivacionais.length);
+
+            let p = document.getElementById("desmotivacao")
+            let frase = frasesDesmotivacionais.splice(i, 1)[0];
+            p.textContent = frasesDesmotivacionais[i]
+
+        }
+    </script>
+</body>
+
+</html>
